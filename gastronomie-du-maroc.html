@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#4a202d">
+	<meta name="description" content="Une table marocaine à découvrir : tajines, couscous, pains et traditions gourmandes.">
+	<title>Saveurs du Maroc — La table marocaine</title>
+	<style>
+		:root{--ink:#33251f;--muted:#75675e;--wine:#592637;--wine-dark:#381923;--green:#315a42;--gold:#d8b46b;--cream:#f7f1e5;--paper:#fffdf8;--line:#e6dccb}
+		*{box-sizing:border-box}
+		html{scroll-behavior:smooth}
+		body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 "Segoe UI",Arial,sans-serif}
+		a{color:inherit;text-decoration:none}
+		button{font:inherit;cursor:pointer}
+		.topline{height:34px;background:var(--wine-dark);color:#f4e8d5;font-size:10px;letter-spacing:.13em}
+		.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+		.topline .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+		.topline strong{color:#e8c982}
+		.header{background:var(--paper);border-bottom:1px solid var(--line)}
+		.header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;font:700 20px Georgia,serif}
+		.brand-mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--wine);font-size:20px}
+		.nav-links{display:flex;gap:24px;color:#62564d;font-size:12px}
+		.nav-links a:hover{color:var(--green)}
+		.intro{padding:42px 20px 25px;text-align:center}
+		.kicker{margin:0;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+		h1{margin:9px 0;color:var(--wine);font:700 clamp(38px,6vw,66px)/1.04 Georgia,serif;letter-spacing:-.04em}
+		.intro p:last-child{max-width:640px;margin:0 auto;color:var(--muted);font-size:14px}
+		main{padding-bottom:54px}
+		.table-section{width:min(1120px,calc(100% - 36px));margin:auto}
+		.feast{position:relative;min-height:456px;overflow:hidden;padding:22px;border:10px solid transparent;border-image:repeating-linear-gradient(45deg,#b77e45 0 7px,#e6c58e 7px 13px,#765033 13px 17px) 10;background:
+			repeating-conic-gradient(from 45deg,#315c49 0 25%,#e0c88f 0 50%) 0 0/24px 24px;
+			box-shadow:0 15px 40px #4b302323}
+		.feast:before{content:"";position:absolute;inset:22px;background:#592637;box-shadow:inset 0 0 24px #24101855}
+		.feast:after{content:"";position:absolute;z-index:0;inset:22px;background:linear-gradient(135deg,transparent 0 46%,#ffffff0b 47% 53%,transparent 54%);pointer-events:none}
+		.feast-title{position:absolute;z-index:3;top:31px;left:40px;color:#f5e7d0;font-size:9px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+		.dish{position:absolute;z-index:2;display:grid;place-items:center;width:108px;height:108px;border:7px double #d6c6a2;border-radius:50%;background:radial-gradient(circle,#f9f0d7 0 57%,#d1c097 59% 63%,#283e36 65% 68%,#f0e2c3 70% 100%);box-shadow:0 7px 14px #200f164d,inset 0 0 5px #fff}
+		.dish .food{font-size:43px;line-height:1;filter:drop-shadow(0 3px 2px #30241f55)}
+		.dish small{position:absolute;bottom:-19px;color:#fff4df;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 5px #210f16}
+		.dish.bread{left:7%;top:14%;width:112px;height:96px;border-color:#e4d7b8;background:radial-gradient(ellipse,#d9a95e 0 35%,#f7e6be 38% 52%,#cf9b52 55% 60%,#f5e8ce 63% 100%)}
+		.dish.bread .food{font-size:40px}
+		.dish.couscous{right:8%;top:10%;width:120px;height:120px}
+		.dish.tea{right:11%;bottom:12%;width:85px;height:85px;background:radial-gradient(circle,#c49543 0 43%,#365445 47% 51%,#e7d7b7 54% 100%)}
+		.dish.salad{left:10%;bottom:14%;width:89px;height:89px}
+		.dish.pastry{left:29%;top:9%;width:78px;height:78px}
+		.dish.pastry .food,.dish.salad .food{font-size:32px}
+		.dish.featured{left:50%;top:51%;width:230px;height:230px;transform:translate(-50%,-50%);border-width:10px;border-color:#ddc898;background:radial-gradient(circle,#f6ead0 0 58%,#b78d49 59% 62%,#263d35 64% 67%,#f8f0df 70% 100%);box-shadow:0 14px 28px #210f1666,inset 0 0 9px #fff}
+		.dish.featured .food{font-size:92px}
+		.dish.featured small{bottom:-28px;font-size:9px}
+		.tray{position:absolute;z-index:2;right:30%;top:9%;width:69px;height:69px;display:grid;place-items:center;border:2px solid #d5c6a4;border-radius:50%;background:radial-gradient(circle,#d4e0df,#687c79 70%);font-size:32px;box-shadow:0 5px 12px #200f1645}
+		.serving{position:absolute;z-index:2;left:28%;bottom:12%;color:#e5d7bd;font-size:34px;transform:rotate(-25deg);text-shadow:0 4px 5px #200f1645}
+		.feast-note{position:absolute;z-index:3;right:30px;bottom:24px;color:#f5e7d0;font-size:8px;letter-spacing:.13em;text-transform:uppercase}
+		.story{display:grid;grid-template-columns:.75fr 1.25fr;gap:24px;align-items:center;margin-top:18px;padding:24px 27px;background:var(--paper);border:1px solid var(--line)}
+		.story-date{display:block;margin-bottom:7px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+		.story h2{margin:0;color:var(--wine);font:700 clamp(24px,3vw,34px)/1.12 Georgia,serif}
+		.story-copy{margin:0;color:#62584f;font-size:13px;line-height:1.85}
+		.story-note{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line);color:#75675e;font-size:11px}
+		.story-note strong{color:var(--green)}
+		.menu-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 14px}
+		.menu-head h2{margin:0;color:var(--wine);font:700 25px Georgia,serif}
+		.menu-head p{margin:0;color:var(--muted);font-size:11px}
+		.menu-tags{display:flex;flex-wrap:wrap;gap:9px}
+		.menu-tags button{border:1px solid #cfc2ae;border-radius:2px;padding:10px 14px;background:var(--paper);color:#55473e;font-size:12px;font-weight:700;transition:.2s}
+		.menu-tags button:hover,.menu-tags button[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:white}
+		button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+		.menu-hint{margin:10px 0 0;color:#897d70;font-size:10px}
+		.footer{background:var(--wine-dark);color:#eadfce}
+		.footer .wrap{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:10px}
+		.footer strong{color:#e8c982}
+		@media(max-width:700px){
+			.wrap{width:calc(100% - 32px)}
+			.topline .wrap span:last-child{display:none}
+			.header .wrap{height:64px}.brand{font-size:17px}.nav-links{gap:12px;font-size:10px}
+			.intro{padding:34px 16px 21px}.intro p:last-child{font-size:13px}
+			.table-section{width:calc(100% - 20px)}
+			.feast{min-height:420px;padding:12px;border-width:7px;background-size:18px 18px}
+			.feast:before,.feast:after{inset:12px}
+			.feast-title{top:22px;left:22px;font-size:7px}
+			.dish{width:75px;height:75px;border-width:5px}.dish .food{font-size:30px}
+			.dish small{font-size:6px;bottom:-15px}
+			.dish.bread{left:5%;top:16%;width:79px;height:70px}.dish.bread .food{font-size:29px}
+			.dish.couscous{right:5%;top:13%;width:82px;height:82px}
+			.dish.tea{right:7%;bottom:12%;width:65px;height:65px}
+			.dish.salad{left:6%;bottom:14%;width:65px;height:65px}
+			.dish.pastry{left:29%;top:10%;width:57px;height:57px}.dish.pastry .food,.dish.salad .food{font-size:25px}
+			.dish.featured{width:168px;height:168px;border-width:8px}.dish.featured .food{font-size:69px}.dish.featured small{font-size:7px;bottom:-23px}
+			.tray{right:27%;top:10%;width:48px;height:48px;font-size:23px}
+			.serving{left:27%;bottom:12%;font-size:26px}
+			.feast-note{right:15px;bottom:17px;font-size:6px}
+			.story{grid-template-columns:1fr;gap:8px;padding:19px}.story-note{grid-column:auto}
+			.menu-head{align-items:start;flex-direction:column;gap:5px;margin-top:27px}
+			.menu-tags{gap:7px}.menu-tags button{padding:9px 10px;font-size:10px}
+			.footer .wrap{padding-top:15px;padding-bottom:15px;align-items:start;flex-direction:column;justify-content:center}
+		}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+	</style>
+</head>
+<body>
+	<div class="topline"><div class="wrap"><span><strong>TABLE MAROCAINE</strong> · TRANSMISSION & GOURMANDISE</span><span>BIENVENUE · MARHBA</span></div></div>
+	<header class="header"><div class="wrap">
+		<a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">✦</span><span>Saveurs du Maroc</span></a>
+		<nav class="nav-links" aria-label="Navigation principale"><a href="#accueil">La table</a><a href="#specialites">Spécialités</a><a href="musee-football-marocain.html">Musée des Lions</a><a href="tp4%20jad%20.html">Cap 2030</a></nav>
+	</div></header>
+	<main id="accueil">
+		<section class="intro">
+			<p class="kicker">Un voyage au cœur des traditions</p>
+			<h1>À table, au Maroc</h1>
+			<p>Une table généreuse, des plats à partager et des savoir-faire transmis de génération en génération. Prenez place et découvrez les saveurs qui racontent le Maroc.</p>
+		</section>
+		<section class="table-section" aria-label="Table marocaine et spécialités interactives">
+			<div class="feast">
+				<div class="feast-title">Le grand repas · une invitation au partage</div>
+				<div class="dish bread" aria-hidden="true"><span class="food">🫓</span><small>Pains maison</small></div>
+				<div class="dish pastry" aria-hidden="true"><span class="food">🥟</span><small>Pastilla</small></div>
+				<div class="tray" aria-hidden="true">🫖</div>
+				<div class="dish couscous" aria-hidden="true"><span class="food">🍚</span><small>Couscous</small></div>
+				<div class="dish salad" aria-hidden="true"><span class="food">🥗</span><small>Salades</small></div>
+				<div class="serving" aria-hidden="true">🍴</div>
+				<div class="dish tea" aria-hidden="true"><span class="food">🍵</span><small>Thé à la menthe</small></div>
+				<div class="dish featured" aria-hidden="true"><span class="food" id="featuredFood">🥘</span><small id="featuredCaption">Tajine de poulet au citron</small></div>
+				<div class="feast-note">Les plats se partagent · les histoires aussi</div>
+			</div>
+			<article class="story" aria-live="polite" aria-atomic="true">
+				<div><span class="story-date" id="dishRegion">Cuisine familiale · tout le Maroc</span><h2 id="dishTitle">Le tajine, au centre de la table</h2></div>
+				<p class="story-copy" id="dishStory">Cuit lentement dans son plat en terre cuite, le tajine marie les parfums des épices, des légumes et des ingrédients de saison. Poulet, citron confit et olives forment une association particulièrement appréciée. On le partage souvent directement au milieu de la table, avec du pain.</p>
+				<div class="story-note"><strong>Le petit rituel :</strong> <span id="dishNote">On prend le temps de partager le plat et de savourer la sauce avec un morceau de pain.</span></div>
+			</article>
+			<div class="menu-head" id="specialites"><h2>Choisissez une spécialité</h2><p>Une étiquette, une nouvelle histoire à déguster.</p></div>
+			<div class="menu-tags" role="group" aria-label="Choisir une spécialité marocaine">
+				<button type="button" data-dish="tajine" aria-pressed="true">Tajine</button>
+				<button type="button" data-dish="couscous" aria-pressed="false">Couscous</button>
+				<button type="button" data-dish="pastilla" aria-pressed="false">Pastilla</button>
+				<button type="button" data-dish="harira" aria-pressed="false">Harira</button>
+				<button type="button" data-dish="msemen" aria-pressed="false">Msemen & pains</button>
+				<button type="button" data-dish="the" aria-pressed="false">Thé à la menthe</button>
+				<button type="button" data-dish="salades" aria-pressed="false">Salades marocaines</button>
+			</div>
+			<p class="menu-hint">Sélectionnez un plat pour découvrir ses saveurs et la tradition qui l’accompagne.</p>
+		</section>
+	</main>
+	<footer class="footer"><div class="wrap"><span><strong>SAVEURS DU MAROC</strong> · Une cuisine de partage et de mémoire.</span><span><a href="musee-football-marocain.html">Visiter aussi le Musée des Lions →</a></span></div></footer>
+	<script>
+		const dishes={
+			tajine:{region:"Cuisine familiale · tout le Maroc",title:"Le tajine, au centre de la table",story:"Cuit lentement dans son plat en terre cuite, le tajine marie les parfums des épices, des légumes et des ingrédients de saison. Poulet, citron confit et olives forment une association particulièrement appréciée. On le partage souvent directement au milieu de la table, avec du pain.",note:"On prend le temps de partager le plat et de savourer la sauce avec un morceau de pain.",food:"🥘",caption:"Tajine de poulet au citron"},
+			couscous:{region:"Repas de famille · vendredi et jours de fête",title:"Le couscous, généreux et rassembleur",story:"Semoule travaillée à la vapeur, légumes et bouillon composent ce plat emblématique, décliné de nombreuses façons selon les familles et les régions. Il est souvent servi dans un grand plat commun, où chacun se retrouve autour de la table.",note:"La semoule se roule délicatement à la main ; les recettes et garnitures varient d’une maison à l’autre.",food:"🍚",caption:"Couscous aux légumes"},
+			pastilla:{region:"Tradition citadine · Fès et au-delà",title:"La pastilla, entre croustillant et douceur",story:"Fine pâte feuilletée, farce parfumée et contrastes de textures font la singularité de la pastilla. Certaines versions mêlent volaille, amandes et épices ; d’autres mettent à l’honneur le poisson ou les fruits de mer.",note:"Un plat de fête où le travail de la pâte et l’équilibre des saveurs font toute la différence.",food:"🥟",caption:"Pastilla dorée aux amandes"},
+			harira:{region:"Soupe traditionnelle · partagée toute l’année",title:"La harira, soupe pleine de réconfort",story:"Tomates, légumineuses, herbes et épices mijotent ensemble dans une soupe nourrissante dont les recettes changent selon les familles. Elle est particulièrement présente au moment de la rupture du jeûne pendant le mois de Ramadan.",note:"Elle accompagne souvent les dattes et les petites douceurs, dans un moment de convivialité.",food:"🍲",caption:"Harira aux herbes fraîches"},
+			msemen:{region:"Petit-déjeuner & goûter · partout au Maroc",title:"Msemen et pains, le goût du fait maison",story:"Pétris, étirés et cuits sur une plaque chaude, les pains marocains prennent des formes et des textures variées. Le msemen, feuilleté et doré, se déguste nature ou accompagné de miel, de beurre ou d’autres garnitures.",note:"Servis encore tièdes, les pains invitent à prolonger le petit-déjeuner autour d’un verre de thé.",food:"🫓",caption:"Msemen tout juste préparé"},
+			the:{region:"Accueil & hospitalité · rituel du thé",title:"Le thé à la menthe, un geste d’accueil",story:"Thé vert, menthe fraîche et sucre s’unissent dans une boisson emblématique de l’hospitalité marocaine. Sa préparation et son service offrent un temps pour accueillir, converser et partager.",note:"Le thé se sert dans de petits verres ; le service fait partie du plaisir de la rencontre.",food:"🍵",caption:"Thé vert à la menthe fraîche"},
+			salades:{region:"Entrées à partager · produits de saison",title:"Les salades, une palette de couleurs",story:"Zaalouk d’aubergines, taktouka de poivrons et tomates, carottes épicées ou betteraves : les petites salades varient au fil des saisons et des habitudes familiales. Elles apportent une belle diversité de textures et de goûts au repas.",note:"Servies en plusieurs petits bols, elles se dégustent avec du pain et se partagent.",food:"🥗",caption:"Salades marocaines variées"}
+		};
+		const buttons=document.querySelectorAll(".menu-tags button");
+		const region=document.getElementById("dishRegion");
+		const title=document.getElementById("dishTitle");
+		const story=document.getElementById("dishStory");
+		const note=document.getElementById("dishNote");
+		const food=document.getElementById("featuredFood");
+		const caption=document.getElementById("featuredCaption");
+		buttons.forEach(button=>button.addEventListener("click",()=>{
+			const dish=dishes[button.dataset.dish];
+			if(!dish)return;
+			region.textContent=dish.region;
+			title.textContent=dish.title;
+			story.textContent=dish.story;
+			note.textContent=dish.note;
+			food.textContent=dish.food;
+			caption.textContent=dish.caption;
+			buttons.forEach(tag=>tag.setAttribute("aria-pressed",String(tag===button)));
+		}));
+	</script>
+</body>
+</html>

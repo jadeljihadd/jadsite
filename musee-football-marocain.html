@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#172b49">
+	<title>Le Musée des Lions — Histoire du football marocain</title>
+	<style>
+		:root{color-scheme:light;--navy:#172b49;--navy-deep:#101d31;--red:#c1272d;--green:#006233;--gold:#d8b66a;--cream:#f4f0e6;--ink:#172538;--muted:#667386}
+		*{box-sizing:border-box}
+		html{scroll-behavior:smooth}
+		body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 "Segoe UI",Arial,sans-serif}
+		button,a{font:inherit}
+		a{color:inherit;text-decoration:none}
+		button{cursor:pointer}
+		.topline{height:34px;background:var(--navy-deep);color:#e9e5d9;font-size:11px;letter-spacing:.08em}
+		.topline .wrap,.nav .wrap,.footer .wrap{max-width:1180px;margin:auto;padding:0 26px}
+		.topline .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+		.topline strong{color:#e6c779;font-weight:700}
+		.nav{background:#fff;border-bottom:1px solid #e1dfd7}
+		.nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.03em}
+		.crest{width:37px;height:37px;display:grid;place-items:center;background:var(--red);color:#f5e5bb;clip-path:polygon(0 0,100% 0,100% 67%,50% 100%,0 67%);font-size:21px}
+		.nav-links{display:flex;gap:27px;color:#4f5c6e;font-size:13px}
+		.nav-links a:hover{color:var(--red)}
+		.intro{padding:48px 24px 30px;text-align:center}
+		.eyebrow{margin:0;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+		h1{margin:10px 0 10px;color:var(--navy);font:700 clamp(37px,6vw,66px)/1.02 Georgia,serif;letter-spacing:-.045em}
+		.intro-copy{max-width:630px;margin:0 auto;color:#5e6978;font-size:14px}
+		.museum{max-width:1180px;margin:0 auto;padding:0 26px 52px}
+		.gallery{position:relative;min-height:418px;overflow:hidden;border:1px solid #bac0c7;background:#283a59;box-shadow:0 18px 42px #19274026}
+		.gallery-room{position:absolute;inset:0;background:
+			radial-gradient(ellipse at 50% 2%,#fff5cf70,transparent 23%),
+			radial-gradient(ellipse at 18% 0%,#dfe9ff2b,transparent 28%),
+			linear-gradient(180deg,#324968 0%,#46536b 68%,#5e6060 69%,#816c4d 70%,#a88656 100%)}
+		.gallery-room:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:repeating-linear-gradient(90deg,transparent 0 145px,#644b3433 146px 148px),linear-gradient(180deg,#c59a5e,#9b7447);transform:perspective(220px) rotateX(7deg);transform-origin:bottom}
+		.spotlight{position:absolute;z-index:1;top:0;width:25%;height:78%;background:linear-gradient(180deg,#fff1be22,transparent);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);pointer-events:none}
+		.spotlight.one{left:10%}.spotlight.two{left:39%}.spotlight.three{right:7%}
+		.gallery-heading{position:absolute;z-index:3;top:20px;left:24px;color:#f4eee0;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 5px #14233b}
+		.wall-label{position:absolute;z-index:2;top:77px;left:4%;width:18%;height:165px;display:grid;place-items:center;border:1px solid #dfe6ec66;background:#15243b66;box-shadow:inset 0 0 22px #ffffff12}
+		.jersey{position:relative;width:80px;height:105px;display:grid;place-items:center;clip-path:polygon(24% 0,39% 10%,61% 10%,76% 0,100% 19%,83% 38%,74% 30%,74% 100%,26% 100%,26% 30%,17% 38%,0 19%);background:linear-gradient(90deg,#0756b7,#1479ed 48%,#0649a5);color:white;font-size:22px;font-weight:800;filter:drop-shadow(0 8px 7px #10192c77)}
+		.jersey.red{background:linear-gradient(90deg,#8c1d27,#db3b42 48%,#8c1d27)}
+		.jersey.gold{background:linear-gradient(90deg,#9c7328,#e8c66d 48%,#9c7328);color:#24334a}
+		.jersey small{position:absolute;top:34px;font-size:19px}
+		.wall-label figcaption{position:absolute;bottom:8px;color:#f4eee0;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+		.wall-label.second{left:auto;right:4%;top:92px;width:15%;height:147px}
+		.wall-label.third{left:25%;top:100px;width:13%;height:136px}
+		.wall-label.fourth{left:auto;right:23%;top:100px;width:13%;height:136px}
+		.plaque{position:absolute;z-index:2;left:50%;top:257px;width:140px;height:42px;transform:translateX(-50%);border:1px solid #e8e4d7;background:#f4f0e6;box-shadow:0 5px 13px #10192c55}
+		.plaque:before{content:"";position:absolute;left:10px;top:8px;width:17px;height:25px;background:var(--red)}
+		.plaque:after{content:"LIONS DE L’ATLAS";position:absolute;left:36px;top:10px;color:#344054;font-size:8px;font-weight:800;letter-spacing:.12em}
+		.case{position:absolute;z-index:3;left:50%;bottom:16px;width:276px;height:264px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 14px 12px #111a)}
+		.case-glass{position:relative;width:100%;height:208px;display:grid;place-items:center;border:2px solid #e5edf0a1;border-bottom:0;background:linear-gradient(110deg,#eaf6ff27,#eaf6ff0b 30%,#eaf6ff39 52%,#eaf6ff0a 70%,#d7e9f31e);box-shadow:inset 0 0 27px #dce8f026,0 0 17px #e0ebf12b}
+		.case-glass:before{content:"";position:absolute;inset:0 9px;border-left:1px solid #fff4;border-right:1px solid #fff3}
+		.case-base{width:112%;height:56px;border:1px solid #e7e4dc;background:linear-gradient(90deg,#d8d8d4,#fff 15%,#f2f0e9 85%,#d0d0cc);box-shadow:0 8px 18px #131c2d44}
+		.case-base:after{content:"";display:block;width:45%;height:3px;margin:12px auto;background:#c9c4b8}
+		.object{position:relative;z-index:1;display:grid;place-items:center;width:134px;height:150px;color:#d8b66a;font-size:100px;line-height:1;text-shadow:0 8px 10px #101d3177;transition:transform .35s}
+		.object.is-shirt{font-size:108px}
+		.case-caption{position:absolute;z-index:4;bottom:68px;left:50%;transform:translateX(-50%);padding:3px 8px;background:#fff;color:#344054;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+		.gallery-foot{position:absolute;z-index:4;right:18px;bottom:15px;color:#fff4df;font-size:9px;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 4px #17243b}
+		.exhibit-info{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;margin-top:22px;padding:24px 28px;border:1px solid #ddd8cb;background:#fff}
+		.exhibit-date{display:inline-block;margin-bottom:8px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+		.exhibit-info h2{margin:0;color:var(--navy);font:700 clamp(24px,3vw,34px)/1.1 Georgia,serif}
+		.exhibit-info p{margin:0;color:#586577;font-size:13px;line-height:1.8}
+		.legacy{grid-column:1/-1;padding-top:13px;border-top:1px solid #e6e2d9;color:#586577;font-size:11px}
+		.legacy strong{color:var(--red)}
+		.select-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:36px 0 14px}
+		.select-heading h2{margin:0;color:var(--navy);font:700 24px Georgia,serif}
+		.select-heading p{margin:0;color:var(--muted);font-size:11px}
+		.tags{display:flex;flex-wrap:wrap;gap:9px}
+		.tags button{border:1px solid #c8c8bd;border-radius:2px;padding:10px 14px;background:#fff;color:#35445a;font-size:12px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+		.tags button:hover,.tags button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+		.tags button:focus-visible,a:focus-visible{outline:3px solid #d8b66a;outline-offset:3px}
+		.tag-hint{margin:10px 0 0;color:#7a8490;font-size:10px}
+		.footer{background:var(--navy-deep);color:#d9dfdf}
+		.footer .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:10px}
+		.footer strong{color:#e6c779}
+		@media(max-width:700px){
+			.topline .wrap,.nav .wrap,.footer .wrap{padding:0 17px}
+			.topline .wrap span:last-child{display:none}
+			.nav .wrap{height:64px}.nav-links{gap:14px;font-size:11px}
+			.intro{padding:38px 18px 24px}.intro-copy{font-size:13px}
+			.museum{padding:0 14px 38px}.gallery{min-height:370px}
+			.wall-label{top:68px;left:3%;width:19%;height:124px}.wall-label.second{right:3%;top:75px;width:18%;height:120px}
+			.wall-label.third{left:24%;top:83px;width:13%;height:118px}.wall-label.fourth{right:23%;top:83px;width:13%;height:118px}
+			.jersey{width:61px;height:82px;font-size:17px}.jersey small{top:27px;font-size:15px}
+			.wall-label figcaption{font-size:7px}.plaque{top:205px;width:116px;height:37px}
+			.case{width:220px;height:222px;bottom:12px}.case-glass{height:176px}.case-base{height:46px}
+			.object{width:110px;height:125px;font-size:83px}.object.is-shirt{font-size:88px}
+			.case-caption{bottom:59px;font-size:7px}.gallery-heading{top:14px;left:13px;font-size:8px}.gallery-foot{right:9px;bottom:9px;font-size:7px}
+			.exhibit-info{grid-template-columns:1fr;gap:10px;padding:20px}.legacy{grid-column:auto}
+			.select-heading{align-items:start;flex-direction:column;margin-top:28px}.tags{gap:7px}.tags button{padding:9px 10px;font-size:11px}
+			.footer .wrap{padding-top:17px;padding-bottom:17px;align-items:start;flex-direction:column;justify-content:center}
+		}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+	</style>
+</head>
+<body>
+	<div class="topline"><div class="wrap"><span><strong>ARCHIVES NATIONALES DU FOOTBALL</strong> · RABAT, MAROC</span><span>UNE MÉMOIRE · UNE ÉQUIPE · TOUT UN PEUPLE</span></div></div>
+	<header class="nav"><div class="wrap">
+		<a class="brand" href="#accueil"><span class="crest" aria-hidden="true">★</span><span>Le Musée des Lions</span></a>
+		<nav class="nav-links" aria-label="Navigation principale"><a href="#accueil">Le musée</a><a href="#collection">La collection</a><a href="tp4%20jad%20.html">Cap 2030</a><a href="gastronomie-du-maroc.html">Saveurs du Maroc</a></nav>
+	</div></header>
+	<main id="accueil">
+		<section class="intro">
+			<p class="eyebrow">Une histoire écrite en rouge et vert</p>
+			<h1>La mémoire des Lions</h1>
+			<p class="intro-copy">Entrez dans le musée virtuel de l’équipe nationale du Maroc. Choisissez une date, un exploit ou une génération : chaque étiquette ouvre une nouvelle vitrine de cette grande histoire.</p>
+		</section>
+		<section class="museum" id="collection" aria-label="Collection interactive du football marocain">
+			<div class="gallery">
+				<div class="gallery-room" aria-hidden="true"></div>
+				<div class="spotlight one" aria-hidden="true"></div><div class="spotlight two" aria-hidden="true"></div><div class="spotlight three" aria-hidden="true"></div>
+				<div class="gallery-heading">Salle 01 · Les grandes heures du football marocain</div>
+				<figure class="wall-label"><span class="jersey"><small>5</small></span><figcaption>Les pionniers</figcaption></figure>
+				<figure class="wall-label third"><span class="jersey red"><small>76</small></span><figcaption>La génération 76</figcaption></figure>
+				<figure class="wall-label fourth"><span class="jersey gold"><small>86</small></span><figcaption>Mexique 86</figcaption></figure>
+				<figure class="wall-label second"><span class="jersey"><small>AF</small></span><figcaption>Fierté nationale</figcaption></figure>
+				<div class="plaque" aria-hidden="true"></div>
+				<div class="case" aria-hidden="true">
+					<div class="case-glass"><div class="object" id="exhibitObject">🏆</div></div>
+					<div class="case-caption" id="objectCaption">Le premier sacre continental</div>
+					<div class="case-base"></div>
+				</div>
+				<div class="gallery-foot">Objets & récits · collection vivante</div>
+			</div>
+			<article class="exhibit-info" aria-live="polite" aria-atomic="true">
+				<div><span class="exhibit-date" id="exhibitDate">1976 · Addis-Abeba</span><h2 id="exhibitTitle">Le Maroc conquiert l’Afrique</h2></div>
+				<p id="exhibitStory">En Éthiopie, les Lions de l’Atlas remportent leur première Coupe d’Afrique des nations. Une équipe solidaire, menée par Ahmed Faras, inscrit le Maroc au sommet du football continental.</p>
+				<div class="legacy"><strong>Dans les mémoires :</strong> <span id="exhibitLegacy">Le premier grand trophée des Lions et un moment fondateur pour le football marocain.</span></div>
+			</article>
+			<div class="select-heading"><h2>Choisissez une vitrine</h2><p>Chaque repère raconte un chapitre différent.</p></div>
+			<div class="tags" role="group" aria-label="Choisir un moment de l’histoire du football marocain">
+				<button type="button" data-exhibit="federation" aria-pressed="false">1955 · Les débuts</button>
+				<button type="button" data-exhibit="can76" aria-pressed="true">1976 · CAN</button>
+				<button type="button" data-exhibit="mexico86" aria-pressed="false">1986 · Mexique</button>
+				<button type="button" data-exhibit="can04" aria-pressed="false">2004 · CAN</button>
+				<button type="button" data-exhibit="qatar22" aria-pressed="false">2022 · Qatar</button>
+				<button type="button" data-exhibit="u20" aria-pressed="false">2025 · Mondial U-20</button>
+				<button type="button" data-exhibit="2030" aria-pressed="false">2030 · À venir</button>
+			</div>
+			<p class="tag-hint">Astuce : sélectionnez une étiquette pour changer l’objet exposé et lire son histoire.</p>
+		</section>
+	</main>
+	<footer class="footer"><div class="wrap"><span><strong>LE MUSÉE DES LIONS</strong> · Une passion transmise de génération en génération.</span><span>Collection numérique · Maroc</span></div></footer>
+	<script>
+		const exhibits={
+			federation:{date:"1955 · La naissance de la fédération",title:"Les premiers pas du football national",story:"La Fédération royale marocaine de football est fondée en 1955, à la veille de l’indépendance. Cette institution accompagne la structuration du football national et l’émergence d’une équipe qui portera bientôt les couleurs du Maroc.",legacy:"Le début d’une aventure collective et la création d’un cadre pour le football marocain.",object:"⚽",caption:"Les débuts du football national",shirt:false},
+			can76:{date:"1976 · Addis-Abeba, Éthiopie",title:"Le Maroc conquiert l’Afrique",story:"En Éthiopie, les Lions de l’Atlas remportent leur première Coupe d’Afrique des nations. Une équipe solidaire, menée par Ahmed Faras, inscrit le Maroc au sommet du football continental.",legacy:"Le premier grand trophée des Lions et un moment fondateur pour le football marocain.",object:"🏆",caption:"Le premier sacre continental",shirt:false},
+			mexico86:{date:"1986 · Coupe du monde, Mexique",title:"Une première africaine historique",story:"Au Mexique, le Maroc termine premier de son groupe devant l’Angleterre, la Pologne et le Portugal. Les Lions deviennent la première sélection africaine à atteindre la phase à élimination directe d’une Coupe du monde.",legacy:"Une qualification historique en huitièmes de finale qui ouvre une nouvelle page pour le football africain.",object:"👕",caption:"Le maillot des Lions · Mexique 86",shirt:true},
+			can04:{date:"2004 · Coupe d’Afrique des nations",title:"Une finale inoubliable en Tunisie",story:"Portée par une génération talentueuse, la sélection marocaine atteint la finale de la CAN 2004. Les Lions s’inclinent face au pays hôte, la Tunisie, après un parcours remarqué.",legacy:"Une équipe qui a rassemblé les supporters et marqué durablement les esprits.",object:"⚽",caption:"La génération finaliste de 2004",shirt:false},
+			qatar22:{date:"2022 · Coupe du monde, Qatar",title:"Le Maroc entre dans l’histoire",story:"Au Qatar, les Lions de l’Atlas deviennent la première équipe africaine à atteindre les demi-finales d’une Coupe du monde. Leur parcours rassemble des supporters au Maroc et partout dans le monde.",legacy:"Un exploit inédit, porté par une équipe soudée et une ferveur populaire exceptionnelle.",object:"🏆",caption:"La route historique de 2022",shirt:false},
+			u20:{date:"2025 · Coupe du monde U-20, Chili",title:"Les Lionceaux au sommet du monde",story:"Le Maroc remporte la Coupe du monde U-20 au Chili, son premier titre dans cette compétition. En finale, les Lionceaux de l’Atlas battent l’Argentine 2–0 et signent une performance historique.",legacy:"Un premier sacre mondial pour une sélection marocaine, promesse d’un nouvel avenir.",object:"🏆",caption:"Le sacre mondial des U-20",shirt:false},
+			"2030":{date:"2030 · Une Coupe du monde à domicile",title:"Un nouveau chapitre à écrire",story:"Le Maroc coorganisera la Coupe du monde 2030 avec l’Espagne et le Portugal. Après des décennies d’histoire, le pays s’apprête à accueillir le monde du football et à partager sa passion.",legacy:"Une page encore à écrire, dans la continuité d’une histoire qui inspire déjà.",object:"🌍",caption:"Le Maroc accueille le monde",shirt:false}
+		};
+		const buttons=document.querySelectorAll(".tags button");
+		const date=document.getElementById("exhibitDate");
+		const title=document.getElementById("exhibitTitle");
+		const story=document.getElementById("exhibitStory");
+		const legacy=document.getElementById("exhibitLegacy");
+		const object=document.getElementById("exhibitObject");
+		const caption=document.getElementById("objectCaption");
+		buttons.forEach(button=>button.addEventListener("click",()=>{
+			const exhibit=exhibits[button.dataset.exhibit];
+			if(!exhibit)return;
+			date.textContent=exhibit.date;
+			title.textContent=exhibit.title;
+			story.textContent=exhibit.story;
+			legacy.textContent=exhibit.legacy;
+			object.textContent=exhibit.object;
+			object.classList.toggle("is-shirt",exhibit.shirt);
+			caption.textContent=exhibit.caption;
+			buttons.forEach(tag=>tag.setAttribute("aria-pressed",String(tag===button)));
+		}));
+	</script>
+</body>
+</html>
